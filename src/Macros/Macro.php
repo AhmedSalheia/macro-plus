@@ -9,25 +9,32 @@ use MacroPlus\Events\MacroSkipped;
 
 abstract class Macro
 {
-    protected string $name;
-    protected string $desciption;
-    protected string $macroable;
+    public static string $name;
+    public static string $description;
+    public static string $macroable;
 
     public static bool $registered = false;
 
-    abstract public function handle(): \Closure;
+    abstract public static function handle(): \Closure;
 
-    public function register(): void
+    public static function register(): void
     {
         if (!static::$registered) {
-            Event::dispatch(MacroRegistering::class);
 
-            $this->macroable::macro($this->name, $this->handle());
+            static::$macroable::macro(static::$name, static::handle());
             static::$registered = true;
 
             Event::dispatch(MacroRegistered::class);
         } else
-            \Event::dispatch(new MacroSkipped(self::class));
+            \Event::dispatch(new MacroSkipped(static::class));
     }
 
+    public static function booting() : void
+    {
+
+    }
+    public static function booted() : void
+    {
+
+    }
 }

@@ -6,16 +6,25 @@ use MacroPlus\Macros\Macro;
 
 class {{ class }} extends Macro
 {
-    protected string $name = "{{ name }}";
-    protected string $description = "";
-    protected string $macroable = \{{ macroable }}::class;
+    public static string $name = "{{ name }}";
+    public static string $description = "";
+    public static string $macroable = \{{ macroable }}::class;
 
     public static bool $registered = false;
 
-    public function handle(): \Closure
+    public static function handle(): \Closure
     {
         return function (...$args) {
             // TODO: add the logic of the macro
         };
+    }
+
+    public static function booting() : void
+    {
+
+    }
+    public static function booted() : void
+    {
+
     }
 }
