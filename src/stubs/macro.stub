@@ -4,6 +4,11 @@ namespace {{ namespace }};
 
 use MacroPlus\Macros\Macro;
 
+/**
+ * @inject @class \{{ macroable }}
+ * @inject @method {{ name }}(...$args)
+ * */
+
 class {{ class }} extends Macro
 {
     public static string $name = "{{ name }}";
