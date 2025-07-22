@@ -9,9 +9,9 @@ use MacroPlus\Events\MacroSkipped;
 
 abstract class Macro
 {
-    protected static string $name;
-    protected static string $desciption;
-    protected static string $macroable;
+    public static string $name;
+    public static string $description;
+    public static string $macroable;
 
     public static bool $registered = false;
 
@@ -20,14 +20,21 @@ abstract class Macro
     public static function register(): void
     {
         if (!static::$registered) {
-            Event::dispatch(MacroRegistering::class);
 
             static::$macroable::macro(static::$name, static::handle());
             static::$registered = true;
 
             Event::dispatch(MacroRegistered::class);
         } else
-            \Event::dispatch(new MacroSkipped(self::class));
+            \Event::dispatch(new MacroSkipped(static::class));
     }
 
+    public static function booting() : void
+    {
+
+    }
+    public static function booted() : void
+    {
+
+    }
 }

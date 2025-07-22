@@ -2,28 +2,54 @@
 
 namespace MacroPlus\Macros\Route;
 
-use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
+use Illuminate\Routing\RouteCollection;
 use MacroPlus\Macros\Macro;
-use MacroPlus\Middlewares\RouteEnvMiddleware;
 
+/**
+ * @inject @class \Illuminate\Routing\Route
+ * @inject @method env(...$envs)
+ * @inject @method env(...$envs, $callback)
+ * */
 class RouteEnvMacro extends Macro
 {
-    protected static string $name = "env";
-    protected static string $desciption = "Assign Specific Env For A Route";
-    protected static string $macroable = Route::class;
+    public static string $name = "env";
+    public static string $description = "Assign Specific Env For A Route, Prevent The Route From Appearing In Other Envs";
+    public static string $macroable = Route::class;
 
     public static bool $registered = false;
 
     public static function handle(): \Closure
     {
-        return function ($env, ...$envs) : Route
+        return function (...$envs)
         {
-            /** @var Route $this */
-            $this->action['envs'] = [$env, ...$envs];
-            $this->middleware(routeEnvMiddleware::class);
+            $callback = (is_callable(end($envs)) ? array_pop($envs) : fn() => $this);
 
-            return $this;
+            if (!in_array(app()->environment(), $envs))
+            {
+                $this->action['env'] = $envs;
+                return $callback;
+            }
+
+            return $callback();
         };
+    }
+
+    public static function booted(): void
+    {
+        app()->booted(function () {
+            $routes = collect(\Route::getRoutes()->getRoutes());
+            $routesCollection = new RouteCollection();
+
+            $routes->forget(
+                $routes->filter(function ($route) {
+                    return !empty($route->action['env']) && !in_array(app()->environment(), $route->action['env']);
+                })->keys()
+            )->each(function ($route) use (&$routesCollection) {
+                $routesCollection->add($route);
+            });
+
+            \Route::setRoutes($routesCollection);
+        });
     }
 }

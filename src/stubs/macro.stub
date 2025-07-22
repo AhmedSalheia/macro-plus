@@ -6,9 +6,9 @@ use MacroPlus\Macros\Macro;
 
 class {{ class }} extends Macro
 {
-    protected static string $name = "{{ name }}";
-    protected static string $description = "";
-    protected static string $macroable = \{{ macroable }}::class;
+    public static string $name = "{{ name }}";
+    public static string $description = "";
+    public static string $macroable = \{{ macroable }}::class;
 
     public static bool $registered = false;
 
@@ -17,5 +17,14 @@ class {{ class }} extends Macro
         return function (...$args) {
             // TODO: add the logic of the macro
         };
+    }
+
+    public static function booting() : void
+    {
+
+    }
+    public static function booted() : void
+    {
+
     }
 }

@@ -22,6 +22,10 @@ class MacroManager
         if ($macro::$registered)
             return;
 
-        $macro->register();
+        $macro::booting();
+
+        $macro::register();
+
+        $macro::booted();
     }
 }
