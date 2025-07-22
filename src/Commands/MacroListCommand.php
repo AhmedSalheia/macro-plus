@@ -29,22 +29,25 @@ class MacroListCommand extends Command
                         continue;
 
                     $type = explode('\\', $file->getRelativePath())[0];
-                    if ($group !== '' && $group !== $type)
-                        continue;
-
                     /** @var Macro $class */
                     $class = $namespace . '\\' . $file->getRelativePath() . '\\' . $class_name;
+
+                    if ($group !== '' && $group !== 'Registered' && $group !== $type)
+                        continue;
+                    elseif ($group === 'Registered' && !$class::$registered)
+                        continue;
 
                     $macros[] = [
                         $class_name,
                         $type,
                         $class::$name,
-                        $class::$description
+                        $class::$description,
+                        $class::$registered ? "Yes" : "No"
                     ];
                 }
             }
         }
 
-        $this->table(['Class Name', 'Type', "Injected Method", 'Description'], $macros);
+        $this->table(['Class Name', 'Type', "Injected Method", 'Description', 'Registered'], $macros);
     }
 }
