@@ -1,0 +1,22 @@
+<?php
+
+namespace {{ namespace }};
+
+use Illuminate\Support\Str;
+use MacroPlus\Macros\Macro;
+
+class {{ class }} extend Macro
+{
+    protected string $name;
+    protected string $desciption;
+    protected string $macroable;
+
+    protected static bool $registered = false;
+
+    public function handle(): \Closure
+    {
+        return function (...$args) {
+            // TODO: add the logic of the macro
+        };
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "name": "ahmedsalheia/macro-plus",
+    "version": "1.0.0",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "MacroPlus\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Ahmed Salheia",
+            "email": "AhmedSalheia.as@gmail.com"
+        }
+    ],
+    "require": {},
+    "extra": {
+        "laravel": {
+            "providers": [
+                "MacroPlus\\MacroPlusServiceProvider"
+            ]
+        }
+    }
+}
