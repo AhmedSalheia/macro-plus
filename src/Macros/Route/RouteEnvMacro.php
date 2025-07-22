@@ -9,13 +9,13 @@ use MacroPlus\Middlewares\RouteEnvMiddleware;
 
 class RouteEnvMacro extends Macro
 {
-    protected string $name = "env";
-    protected string $desciption = "Assign Specific Env For A Route";
-    protected string $macroable = Route::class;
+    protected static string $name = "env";
+    protected static string $desciption = "Assign Specific Env For A Route";
+    protected static string $macroable = Route::class;
 
     public static bool $registered = false;
 
-    public function handle(): \Closure
+    public static function handle(): \Closure
     {
         return function ($env, ...$envs) : Route
         {
