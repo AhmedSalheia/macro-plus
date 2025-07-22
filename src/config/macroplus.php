@@ -1,6 +1,6 @@
 <?php
 return [
-    'register_macros' => [
-        \MacroPlus\Macros\Route\RouteEnvMacro::class
-    ]
+    "app_namespace" => "App\\Macros",
+
+    "app_path" => app_path('Macros/')
 ];
