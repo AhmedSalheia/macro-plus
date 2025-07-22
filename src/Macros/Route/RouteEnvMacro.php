@@ -7,9 +7,8 @@ use Illuminate\Routing\RouteCollection;
 use MacroPlus\Macros\Macro;
 
 /**
- * @inject @class \Illuminate\Routing\Route
- * @inject @method env(...$envs)
- * @inject @method env(...$envs, $callback)
+ * @inject_class \Illuminate\Routing\Route
+ * @method env(...$envs,?\Closure $callback)
  * */
 class RouteEnvMacro extends Macro
 {
