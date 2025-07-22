@@ -2,16 +2,15 @@
 
 namespace {{ namespace }};
 
-use Illuminate\Support\Str;
 use MacroPlus\Macros\Macro;
 
-class {{ class }} extend Macro
+class {{ class }} extends Macro
 {
-    protected string $name;
-    protected string $desciption;
-    protected string $macroable;
+    protected string $name = "{{ name }}";
+    protected string $description = "";
+    protected string $macroable = \{{ macroable }}::class;
 
-    protected static bool $registered = false;
+    public static bool $registered = false;
 
     public function handle(): \Closure
     {
