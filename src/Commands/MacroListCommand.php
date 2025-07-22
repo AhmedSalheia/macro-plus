@@ -3,7 +3,6 @@
 namespace MacroPlus\Commands;
 
 use Illuminate\Console\Command;
-use MacroPlus\MacroManager;
 use MacroPlus\Macros\Macro;
 
 class MacroListCommand extends Command
