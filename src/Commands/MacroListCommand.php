@@ -13,8 +13,8 @@ class MacroListCommand extends Command
     public function handle() {
         $group = $this->argument('group') === "all" ? '' : ucfirst($this->argument('group'));
         $macroPaths = [
-            app_path('Macros/') => config("macroplus.namespace", "App\\Macros"),
-            base_path('vendor/ahmedsalheia/macro-plus/src/Macros/') => "\MacroPlus\Macros"
+            config("macroplus.app_path", app_path('Macros/')) => config("macroplus.app_namespace", "App\\Macros"),
+            __DIR__ . "/../Macros/" => "\MacroPlus\Macros"
         ];
         $macros = [];
 
