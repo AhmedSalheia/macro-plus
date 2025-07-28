@@ -15,7 +15,8 @@ class MakeMacroCommand extends Command
     public function handle() {
         // get class name from the command
         $class_name = $name = Str::studly($this->argument('name'));
-        $macroable = Macroables::get($this->option('macroable'));
+        $macroable_option = $this->option('macroable') !== 'qb' ? $this->option('macroable') : "QueryBuilder";
+        $macroable = Macroables::get($macroable_option);
 
         if (!str_starts_with($class_name, $macroable->name))
             $class_name = $macroable->name . $class_name;
