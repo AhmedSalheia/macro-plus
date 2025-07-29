@@ -20,13 +20,14 @@ abstract class Macro
     public static function register(): void
     {
         if (!static::$registered) {
+            Event::dispatch(MacroRegistering::class);
 
             static::$macroable::macro(static::$name, static::handle());
             static::$registered = true;
 
             Event::dispatch(MacroRegistered::class);
         } else
-            \Event::dispatch(new MacroSkipped(static::class));
+            Event::dispatch(new MacroSkipped(static::class));
     }
 
     public static function booting() : void
