@@ -5,7 +5,8 @@
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "MacroPlus\\": "src/"
+            "MacroPlus\\": "src/",
+            "Tests\\": "tests/"
         }
     },
     "authors": [
@@ -23,5 +24,9 @@
                 "MacroPlus\\MacroPlusServiceProvider"
             ]
         }
+    },
+    "scripts": {
+        "test": "./vendor/bin/pest",
+        "serve": "php -S localhost:3000"
     }
 }
