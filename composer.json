@@ -15,6 +15,9 @@
         }
     ],
     "require": {},
+    "require-dev": {
+        "pestphp/pest": "*"
+    },
     "extra": {
         "laravel": {
             "providers": [
