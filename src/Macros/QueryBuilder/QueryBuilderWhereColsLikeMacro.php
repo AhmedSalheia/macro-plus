@@ -5,11 +5,6 @@ namespace MacroPlus\Macros\QueryBuilder;
 use Illuminate\Database\Query\Builder;
 use MacroPlus\Macros\Macro;
 
-/**
- * @inject @class \Illuminate\Database\Query\Builder
- * @inject @method whereLike(array | string $columns, string $value)
- * */
-
 class QueryBuilderWhereColsLikeMacro extends Macro
 {
     public static string $name = "whereColsLike";

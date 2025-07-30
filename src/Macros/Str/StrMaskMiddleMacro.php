@@ -6,11 +6,6 @@ use Illuminate\Support\Str;
 use MacroPlus\Enums\Macroables;
 use MacroPlus\Macros\Macro;
 
-/**
- * @inject_class \Illuminate\Support\Str
- * @method maskMiddle(string $value, string $mask = "*", int $showFromStart = 2, int $showFromEnd = 2)
- * */
-
 class StrMaskMiddleMacro extends Macro
 {
     public static string $name = "maskMiddle";

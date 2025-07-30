@@ -3,6 +3,8 @@
 namespace MacroPlus\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use MacroPlus\Commands\MacroDiscoverCommand;
+use MacroPlus\Commands\MacroGenerateHelpersCommand;
 use MacroPlus\Commands\MacroListCommand;
 use MacroPlus\Commands\MakeMacroCommand;
 use MacroPlus\Facade\Macro;
@@ -29,7 +31,9 @@ class MacroPlusServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([
                 MakeMacroCommand::class,
-                MacroListCommand::class
+                MacroListCommand::class,
+                MacroGenerateHelpersCommand::class,
+                MacroDiscoverCommand::class
             ]);
         }
 
