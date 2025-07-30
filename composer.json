@@ -6,8 +6,11 @@
     "autoload": {
         "psr-4": {
             "MacroPlus\\": "src/",
-            "Tests\\": "tests/"
-        }
+            "MacroPlus\\Tests\\": "tests/"
+        },
+        "files": [
+            "helpers.php"
+        ]
     },
     "authors": [
         {
@@ -18,15 +21,29 @@
     "require": {
         "php": "^8.2"
     },
+    "require-dev": {
+        "pestphp/pest": "^3.7",
+        "pestphp/pest-plugin-laravel": "^3.0"
+    },
     "extra": {
         "laravel": {
             "providers": [
-                "MacroPlus\\MacroPlusServiceProvider"
+                "MacroPlus\\Providers\\MacroPlusServiceProvider"
+            ]
+        },
+        "macro-plus": {
+            "paths": [
+                "src/Macros"
             ]
         }
     },
     "scripts": {
         "test": "./vendor/bin/pest",
         "serve": "php -S localhost:3000"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
     }
 }

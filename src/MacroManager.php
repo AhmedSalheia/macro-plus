@@ -2,8 +2,6 @@
 
 namespace MacroPlus;
 
-use MacroPlus\Macros\Macro;
-
 class MacroManager
 {
     public static function register(string ...$macro_classes): void
@@ -14,10 +12,7 @@ class MacroManager
     }
     private static function register_class(string $macro_class): void
     {
-        /** @var $macro_class Macro */
-
-        if ($macro_class::$registered)
-            return;
+        /** @var $macro_class \MacroPlus\Macros\Macro */
 
         $macro_class::booting();
 

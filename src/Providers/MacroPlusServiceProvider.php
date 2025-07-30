@@ -5,6 +5,7 @@ namespace MacroPlus\Providers;
 use Illuminate\Support\ServiceProvider;
 use MacroPlus\Commands\MacroListCommand;
 use MacroPlus\Commands\MakeMacroCommand;
+use MacroPlus\Facade\Macro;
 use MacroPlus\MacroManager;
 
 class MacroPlusServiceProvider extends ServiceProvider
@@ -31,5 +32,7 @@ class MacroPlusServiceProvider extends ServiceProvider
                 MacroListCommand::class
             ]);
         }
+
+        Macro::register(...config('macroplus.auto_register'));
     }
 }
