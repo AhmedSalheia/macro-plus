@@ -6,10 +6,6 @@ use Illuminate\Routing\Route;
 use Illuminate\Routing\RouteCollection;
 use MacroPlus\Macros\Macro;
 
-/**
- * @inject_class \Illuminate\Routing\Route
- * @method env(...$envs,?\Closure $callback)
- * */
 class RouteEnvMacro extends Macro
 {
     public static string $name = "env";
@@ -20,7 +16,7 @@ class RouteEnvMacro extends Macro
 
     public static function handle(): \Closure
     {
-        return function (...$envs)
+        return function (string ...$envs)
         {
             $callback = (is_callable(end($envs)) ? array_pop($envs) : fn() => $this);
 

@@ -6,10 +6,6 @@ use MacroPlus\Macros\Macro;
 use Illuminate\Routing\Route;
 use MacroPlus\Middlewares\GuestOnlyMiddleware;
 
-/**
- * @inject_class \Illuminate\Routing\Route
- * @method guestOnly()
- * */
 class RouteGuestOnlyMacro extends Macro
 {
     public static string $name = 'guestOnly';

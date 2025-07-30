@@ -12,7 +12,7 @@ if (!function_exists('packages_path'))
 {
     function packages_path($package = "", $path = ""): string
     {
-        $return_path = __DIR__ . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR;
+        $return_path = base_path('vendor/');
 
         if ($package !== "")
             $return_path .= implode(DIRECTORY_SEPARATOR, explode("/", $package)) . DIRECTORY_SEPARATOR;
