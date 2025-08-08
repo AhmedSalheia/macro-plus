@@ -13,10 +13,13 @@ class MacroDiscoverCommand extends Command
 
     public function handle(MacroManifest $manifest) {
         $this->components->info('Discovering Macros In Packages');
+        $manifest_data = $manifest->manifest;
 
-        $manifest->build();
+        if (is_null($manifest_data)) {
+            $manifest_data = $manifest->getManifestArray();
+        }
 
-        (new Collection($manifest->manifest))
+        (new Collection($manifest_data))
             ->keys()
             ->each(fn ($description) => $this->components->task($description))
             ->whenNotEmpty(fn () => $this->newLine());
