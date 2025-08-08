@@ -2,7 +2,6 @@
 
 namespace MacroPlus\Support;
 
-use Cache;
 use Exception;
 use File;
 use Illuminate\Database\Eloquent\Model;
@@ -13,73 +12,67 @@ use ReflectionParameter;
 
 class Generator
 {
-    protected static array $default_helpers = [
-        "Illuminate\Database\Eloquent\Builder",
-        "Illuminate\Http\Request",
-        "Illuminate\Redis\RedisManager"
-    ];
-    protected static string $helpers_generator_header = "";
     protected static array $helpers_generator = [];
-    protected static string $helpers_hash = "";
+    protected string $helpers_text = "";
 
     public function __construct(
         protected bool $force = false
     )
     {
-
     }
 
     public function generate(): void
     {
-        $text = trim("\<?php\n/** @noinspection all */\n\nnamespace Illuminate\Database\Eloquent {\n\n\tuse Illuminate\Support\HigherOrderTapProxy;\n\n\t/**\n\t* @method Model|HigherOrderTapProxy createOrRestore(array \$attributes = [], array \$values = [])\n\t* @method \$this onlyTrashed()\n\t* @method int restore()\n\t* @method Model|HigherOrderTapProxy restoreOrCreate(array \$attributes = [], array \$values = [])\n\t* @method \$this withTrashed(\$withTrashed = true)\n\t* @method \$this withoutTrashed()\n\t*/\n\tclass Builder {}\n}\n\nnamespace Illuminate\Http {\n\n\t/**\n\t* @method bool hasValidRelativeSignature()\n\t* @method bool hasValidRelativeSignatureWhileIgnoring(\$ignoreQuery = [])\n\t* @method bool hasValidSignatureWhileIgnoring(\$ignoreQuery = [], \$absolute = true)\n\t*/\n\tclass Request {}\n}\n\n",'\\');
+        $this->init_helpers_text();
+
+        $content = trim("\<?php\n/** @noinspection all */\n\nnamespace Illuminate\Database\Eloquent {\n\n\tuse Illuminate\Support\HigherOrderTapProxy;\n\n\t/**\n\t* @method Model|HigherOrderTapProxy createOrRestore(array \$attributes = [], array \$values = [])\n\t* @method \$this onlyTrashed()\n\t* @method int restore()\n\t* @method Model|HigherOrderTapProxy restoreOrCreate(array \$attributes = [], array \$values = [])\n\t* @method \$this withTrashed(\$withTrashed = true)\n\t* @method \$this withoutTrashed()\n\t*/\n\tclass Builder {}\n}\n\nnamespace Illuminate\Http {\n\n\t/**\n\t* @method bool hasValidRelativeSignature()\n\t* @method bool hasValidRelativeSignatureWhileIgnoring(\$ignoreQuery = [])\n\t* @method bool hasValidSignatureWhileIgnoring(\$ignoreQuery = [], \$absolute = true)\n\t*/\n\tclass Request {}\n}\n\n",'\\');
         $redis = "namespace Illuminate\Redis {\n\n\t/**\n\t* @mixin \Illuminate\Redis\Connections\PhpRedisConnection\n\t* @mixin \Redis\n\t*/\n\tclass RedisManager {}\n}\n\n";
-        $content = "";
 
-        foreach (self::$helpers_generator as $classname => $helper)
+        foreach (self::$helpers_generator as $namespace_name => $namespace_definition)
         {
-            $classname = explode('\\', $classname);
-            $class = array_pop($classname);
-            $namespace = implode('\\', $classname);
+            $body = "namespace " . $namespace_name . " {\n\n";
 
-            $body = "namespace " . $namespace . " {\n\n\t";
-            $phpDoc = "/**\n\t";
-
-            foreach ($helper as $item) {
-                if ($item['type'] == 'extra')
-                    $body .= $item['content'] . "\n\n\t";
-                elseif ($item['type'] == 'method')
-                    $phpDoc .= "* ". $item['content'] . "\n\t";
+            foreach (array_keys($namespace_definition) as $class) {
+                $phpDoc = "\t/**\n\t* " . implode("\n\t* ", $namespace_definition[$class]) . "\n\t*/\n\n";
+                $body .= $phpDoc . "\tclass ". $class ." {}\n";
             }
-
-            $phpDoc .= "*/\n\n\t";
-            $body .= $phpDoc;
-            $body .= "class ".$class." {}\n}\n\n";
+            $body .= "}\n\n";
             $content .= $body;
         }
 
-        $hash = md5(self::$helpers_generator_header . $text . $redis . $content);
-
-        if ($hash !== md5(File::get(packages_path("_laravel_idea") . "/_ide_helper_macro.php")))
+        File::ensureDirectoryExists(packages_path("_laravel_idea"));
+        if (md5($content) !== md5(File::get(packages_path("_laravel_idea") . "/_ide_helper_macro_static.php")))
         {
-            File::put(packages_path("_laravel_idea") . "/_ide_helper_macro.php", $text . $redis . $content);
-            File::put(packages_path("_laravel_idea") . "/_ide_helper_macro_static.php", $text . $content);
-
-            Cache::put('macroplus.helpers.header', self::$helpers_generator_header, now()->addDays(60));
-            Cache::put('macroplus.helpers.hash', $hash, now()->addDays(60));
+            File::put(packages_path("_laravel_idea") . "/_ide_helper_macro.php", $content . $redis);
+            File::put(packages_path("_laravel_idea") . "/_ide_helper_macro_static.php", $content);
         }
     }
+    private function init_helpers_text(): static
+    {
+        return $this;
+    }
+
     public function addHelpersFor(Macro|string $macro_class): void
     {
         $handle = new ReflectionClosure($macro_class::handle());
 
         $function_name = $macro_class::$name;
+
+        $fullClassName = explode('\\',$macro_class::$macroable);
+        $class_name = array_pop($fullClassName);
+        $namespace = implode('\\',$fullClassName);
+
         $return_type = $handle->hasReturnType() ? $handle->getReturnType()->getName() : "mixed";
-        $args = $handle->getParameters() ?? [];
+        $params = $handle->getParameters() ?? [];
 
-        $args = implode(', ', array_map(fn ($arg) => self::rebuildArg($arg), $args));
+        $params = implode(', ', array_map(fn ($param) => self::rebuildArg($param), $params));
 
-        if (!isset(self::$helpers_generator[$macro_class::$macroable][$function_name]))
-            self::$helpers_generator[$macro_class::$macroable][$function_name] = ["type" => "method", "content" => "@method $return_type $function_name($args)"];
+        if (!isset(self::$helpers_generator[$namespace]))
+            self::$helpers_generator[$namespace] = [];
+        if (!isset(self::$helpers_generator[$namespace][$class_name]))
+            self::$helpers_generator[$namespace][$class_name] = [];
+        if (!isset(self::$helpers_generator[$namespace][$class_name][$function_name]))
+            self::$helpers_generator[$namespace][$class_name][$function_name] = "@method $return_type $function_name($params)";
     }
     private static function rebuildArg(ReflectionParameter $arg): string
     {

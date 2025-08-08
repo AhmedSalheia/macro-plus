@@ -18,8 +18,6 @@ class MakeMacroCommand extends Command
         $macroable_option = $this->option('macroable') !== 'qb' ? $this->option('macroable') : "QueryBuilder";
         $macroable = Macroables::get($macroable_option);
 
-        if (!str_starts_with($class_name, $macroable->name))
-            $class_name = $macroable->name . $class_name;
         if (!str_ends_with($class_name, 'Macro'))
             $class_name .= 'Macro';
 
@@ -31,7 +29,7 @@ class MakeMacroCommand extends Command
         $stub = str_replace(
             ["{{ namespace }}", "{{ class }}", "{{ name }}", "{{ macroable }}"],
             [
-                config("macroplus.namespace", "App\\Macros") . '\\' . $macroable->name,
+                config("macroplus.macros_namespace", "App\\Macros") . '\\' . $macroable->name,
                 $class_name,
                 strtolower($name),
                 $macroable->value
@@ -42,9 +40,8 @@ class MakeMacroCommand extends Command
         // insure the Macros Folder exists
         $fs = new Filesystem();
         $fs->ensureDirectoryExists(app_path("Macros"));
-        $fs->ensureDirectoryExists(app_path("Macros/" . $macroable->name));
 
-        $path = app_path('Macros'. DIRECTORY_SEPARATOR . $macroable->name . DIRECTORY_SEPARATOR . $class_name . '.php');
+        $path = app_path('Macros' . DIRECTORY_SEPARATOR . $class_name . '.php');
         file_put_contents($path, $stub);
         $this->info("Macro Class [$class_name] created successfully on [$path].");
     }

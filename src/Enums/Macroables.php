@@ -4,7 +4,7 @@ namespace MacroPlus\Enums;
 
 enum Macroables: string
 {
-    case Route = \Illuminate\Routing\Route::class;
+    case Route = \Illuminate\Routing\Router::class;
     case Request = \Illuminate\Http\Request::class;
     case Response = \Illuminate\Http\Response::class;
     case Str = \Illuminate\Support\Str::class;
