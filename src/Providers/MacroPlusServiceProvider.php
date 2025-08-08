@@ -4,6 +4,8 @@ namespace MacroPlus\Providers;
 
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\ServiceProvider;
+use MacroPlus\Commands\MacroCacheCommand;
+use MacroPlus\Commands\MacroClearCommand;
 use MacroPlus\Commands\MacroDiscoverCommand;
 use MacroPlus\Commands\MacroGenerateHelpersCommand;
 use MacroPlus\Commands\MacroListCommand;
@@ -38,7 +40,9 @@ class MacroPlusServiceProvider extends ServiceProvider
                 MakeMacroCommand::class,
                 MacroListCommand::class,
                 MacroGenerateHelpersCommand::class,
-                MacroDiscoverCommand::class
+                MacroDiscoverCommand::class,
+                MacroCacheCommand::class,
+                MacroClearCommand::class
             ]);
         }
 

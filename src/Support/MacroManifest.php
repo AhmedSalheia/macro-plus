@@ -8,13 +8,12 @@ use Illuminate\Support\Collection;
 
 class MacroManifest extends PackageManifest
 {
-    public function __construct(Filesystem $files, $basePath, $manifestPath)
-    {
-        parent::__construct($files, $basePath, $manifestPath);
-        $this->getManifest();
-    }
-
     public function build(): void
+    {
+
+        $this->write($this->getManifestArray());
+    }
+    public function getManifestArray(): array
     {
         $packages = [];
         $app = [
@@ -28,7 +27,7 @@ class MacroManifest extends PackageManifest
             $packages = $installed['packages'] ?? $installed;
         }
 
-        $this->write((new Collection($packages))->mapWithKeys(function ($package) {
+        return (new Collection($packages))->mapWithKeys(function ($package) {
             $paths = $this->getMacroPaths($package);
             $global_namespace = $this->getGlobalNamespace($package);
 
@@ -38,10 +37,13 @@ class MacroManifest extends PackageManifest
                     'macros' => $this->getMacros($paths, $global_namespace, $package['extra']['macro-plus']['exclude'] ?? []),
                 ],
             ] : [];
-        })->prepend($app, 'App')->filter()->all());
-        $this->getManifest();
+        })->prepend($app, 'App')->filter()->all();
     }
 
+    public function manifest(): array
+    {
+        return $this->getManifest();
+    }
     private function getMacroPaths($package): array
     {
         return array_map(
@@ -75,7 +77,7 @@ class MacroManifest extends PackageManifest
             $macros[] = collect(\File::allFiles($path))
                 ->mapWithKeys(function ($macro_file) use ($global_namespace, $exclude) {
                     $macro_name = trim($macro_file->getRelativePath().'\\'.\File::name($macro_file), '\\');
-                    $FQCN = trim($global_namespace, '\\').'\\'.$macro_name;
+                    $FQCN = trim(trim($global_namespace, '\\').'\\'.$macro_name, '\\');
 
                     return (! in_array($FQCN, $exclude)) ? [
                         $FQCN => $this->format($macro_file->getRealPath()),
