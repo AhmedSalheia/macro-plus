@@ -9,7 +9,7 @@
             "MacroPlus\\Tests\\": "tests/"
         },
         "files": [
-            "helpers.php"
+            "./helpers.php"
         ]
     },
     "authors": [
@@ -23,7 +23,8 @@
     },
     "require-dev": {
         "pestphp/pest": "^3.7",
-        "pestphp/pest-plugin-laravel": "^3.0"
+        "pestphp/pest-plugin-laravel": "^3.0",
+        "orchestra/testbench": "^10.4"
     },
     "extra": {
         "laravel": {
@@ -32,8 +33,11 @@
             ]
         },
         "macro-plus": {
-            "paths": [
+            "path": [
                 "src/Macros"
+            ],
+            "exclude": [
+                "Macroplus\\Macros\\Macro"
             ]
         }
     },

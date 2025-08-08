@@ -2,6 +2,7 @@
 
 namespace MacroPlus\Providers;
 
+use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\ServiceProvider;
 use MacroPlus\Commands\MacroDiscoverCommand;
 use MacroPlus\Commands\MacroGenerateHelpersCommand;
@@ -9,12 +10,16 @@ use MacroPlus\Commands\MacroListCommand;
 use MacroPlus\Commands\MakeMacroCommand;
 use MacroPlus\Facade\Macro;
 use MacroPlus\MacroManager;
+use MacroPlus\Support\MacroManifest;
 
 class MacroPlusServiceProvider extends ServiceProvider
 {
     public function register()
     {
         $this->app->singleton('macroplus.manager', fn ($app) => new MacroManager());
+        $this->app->singleton(MacroManifest::class, fn () => new MacroManifest(
+            new Filesystem(), $this->app->basePath(), base_path('bootstrap/cache/macro-plus.php')
+        ));
 
         $this->mergeConfigFrom(__DIR__ . "/../config/macroplus.php", "macroplus");
     }
@@ -23,7 +28,7 @@ class MacroPlusServiceProvider extends ServiceProvider
     {
         $this->publishes([
             __DIR__ . "/../stubs" => base_path("stubs/MacroPlus")
-        ],'stubs');
+        ],'macro-plus.stubs');
         $this->publishes([
             __DIR__ . "/../config/macroplus.php" => config_path("macroplus.php"),
         ]);
