@@ -9,7 +9,7 @@ use MacroPlus\Support\MacroManifest;
 class MacroDiscoverCommand extends Command
 {
     protected $signature = "macro:discover";
-    protected $description = "Discover Packages and Generate IDE Helpers For MacroPlus";
+    protected $description = "Discover Packages For MacroPlus";
 
     public function handle(MacroManifest $manifest) {
         $this->components->info('Discovering Macros In Packages');

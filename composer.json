@@ -37,7 +37,7 @@
                 "src/Macros"
             ],
             "exclude": [
-                "Macroplus\\Macros\\Macro"
+                "MacroPlus\\Macros\\Macro"
             ]
         }
     },
