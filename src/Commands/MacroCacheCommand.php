@@ -22,6 +22,7 @@ class MacroCacheCommand extends Command
             }
         }
 
+        $manifest->build();
         $manifest_data = $manifest->manifest();
 
         (new Collection($manifest_data))

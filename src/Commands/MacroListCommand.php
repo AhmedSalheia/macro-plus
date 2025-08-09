@@ -5,50 +5,38 @@ namespace MacroPlus\Commands;
 use Illuminate\Console\Command;
 use MacroPlus\MacroManager;
 use MacroPlus\Macros\Macro;
+use MacroPlus\Support\MacroManifest;
+use MacroPlus\Support\Scanner;
 
 class MacroListCommand extends Command
 {
-    protected $signature = "macro:list {group=all}";
-    protected $description = "List all macros, if group was provided it will list only macros of that type";
+    protected $signature = "macro:list {--cached}{--fresh}";
+    protected $description = "List all discovered macros, cached by default and fresh if cache not found or specified";
 
-    public function handle() {
-        MacroManager::scan();
-        $group = $this->argument('group') === "all" ? '' : ucfirst($this->argument('group'));
-        $macroPaths = [
-            config("macroplus.macros_path", app_path('Macros/')) => config("macroplus.macros_namespace", "App\\Macros")
-        ];
+    public function handle(MacroManifest $manifest) {
+        $this->setVerbosity(1);
         $macros = [];
 
-        foreach ($macroPaths as $path => $namespace)
+        if ($this->option('fresh'))
+            $discovered_macros = Scanner::scan();
+
+        elseif ($this->option('cached') || \File::exists($manifest->manifestPath))
         {
-            if (\File::exists($path)) {
-                $files = \File::allFiles($path);
-                foreach ($files as $file) {
-
-                    $class_name = $file->getFilenameWithoutExtension();
-                    if ($class_name === 'Macro') // skip the abstract macro
-                        continue;
-
-                    $type = explode('\\', $file->getRelativePath())[0];
-                    /** @var Macro $class */
-                    $class = $namespace . '\\' . $file->getRelativePath() . '\\' . $class_name;
-
-                    if ($group !== '' && $group !== 'Registered' && $group !== $type)
-                        continue;
-                    elseif ($group === 'Registered' && !$class::$registered)
-                        continue;
-
-                    $macros[] = [
-                        $class_name,
-                        $type,
-                        $class::$name,
-                        $class::$description,
-                        $class::$registered ? "Yes" : "No"
-                    ];
-                }
+            if (!\File::exists($manifest->manifestPath))
+            {
+                $this->components->confirm('No Cache File Exists, Create One?');
+                $this->call('macro:cache');
             }
-        }
+            $discovered_macros = $manifest->macros();
 
-        $this->table(['Class Name', 'Type', "Injected Method", 'Description', 'Registered'], $macros);
+        } else
+            $discovered_macros = Scanner::scan();
+
+
+        foreach ($discovered_macros as $package => $macro_list)
+            /** @var Macro $macro */
+            $macros[] = array_map(fn ($macro) => [$macro, $package , $macro::$macroable, $macro::$description, $macro::$registered], $macro_list);
+
+        $this->table(['Class Name', 'Package','Target Macroable', 'Description', 'Registered'], array_merge(...$macros));
     }
 }
