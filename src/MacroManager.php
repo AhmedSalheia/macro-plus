@@ -14,7 +14,6 @@ use MacroPlus\Support\Scanner;
 class MacroManager
 {
     protected static Generator $generator;
-    protected static Scanner $scanner;
     public static function register(string ...$macro_classes): void
     {
         self::$generator = self::$generator ?? new Generator();
@@ -48,11 +47,5 @@ class MacroManager
     public static function generate(): void
     {
         self::$generator->generate();
-    }
-
-    public static function scan()
-    {
-        $scanner = self::$scanner = self::$scanner ?? new Scanner();
-        $scanner->scan(app(MacroManifest::class));
     }
 }

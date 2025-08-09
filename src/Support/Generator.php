@@ -23,8 +23,6 @@ class Generator
 
     public function generate(): void
     {
-        $this->init_helpers_text();
-
         $content = trim("\<?php\n/** @noinspection all */\n\nnamespace Illuminate\Database\Eloquent {\n\n\tuse Illuminate\Support\HigherOrderTapProxy;\n\n\t/**\n\t* @method Model|HigherOrderTapProxy createOrRestore(array \$attributes = [], array \$values = [])\n\t* @method \$this onlyTrashed()\n\t* @method int restore()\n\t* @method Model|HigherOrderTapProxy restoreOrCreate(array \$attributes = [], array \$values = [])\n\t* @method \$this withTrashed(\$withTrashed = true)\n\t* @method \$this withoutTrashed()\n\t*/\n\tclass Builder {}\n}\n\nnamespace Illuminate\Http {\n\n\t/**\n\t* @method bool hasValidRelativeSignature()\n\t* @method bool hasValidRelativeSignatureWhileIgnoring(\$ignoreQuery = [])\n\t* @method bool hasValidSignatureWhileIgnoring(\$ignoreQuery = [], \$absolute = true)\n\t*/\n\tclass Request {}\n}\n\n",'\\');
         $redis = "namespace Illuminate\Redis {\n\n\t/**\n\t* @mixin \Illuminate\Redis\Connections\PhpRedisConnection\n\t* @mixin \Redis\n\t*/\n\tclass RedisManager {}\n}\n\n";
 
@@ -46,10 +44,6 @@ class Generator
             File::put(packages_path("_laravel_idea") . "/_ide_helper_macro.php", $content . $redis);
             File::put(packages_path("_laravel_idea") . "/_ide_helper_macro_static.php", $content);
         }
-    }
-    private function init_helpers_text(): static
-    {
-        return $this;
     }
 
     public function addHelpersFor(Macro|string $macro_class): void
