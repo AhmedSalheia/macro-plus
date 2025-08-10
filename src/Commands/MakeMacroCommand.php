@@ -29,7 +29,7 @@ class MakeMacroCommand extends Command
         $stub = str_replace(
             ["{{ namespace }}", "{{ class }}", "{{ name }}", "{{ macroable }}"],
             [
-                config("macroplus.macros_namespace", "App\\Macros") . '\\' . $macroable->name,
+                config("macroplus.app.namespace", "App\\Macros") . '\\' . $macroable->name,
                 $class_name,
                 strtolower($name),
                 $macroable->value
@@ -38,7 +38,7 @@ class MakeMacroCommand extends Command
         );
 
         // insure the Macros Folder exists
-        $path = config('macroplus.macros_path',app_path('Macros'));
+        $path = config('macroplus.app.path',app_path('Macros'));
         Filesystem::ensureDirectoryExists($path);
 
         \File::put(

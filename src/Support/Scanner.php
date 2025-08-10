@@ -129,8 +129,8 @@ class Scanner
             ->mapWithKeys(fn($package) => [$package['name'] => self::getPackagePathsWithData($package)])
             ->filter()
             ->prepend([
-                'path' => [config('macro-plus.app_macros_path', app_path('Macros'))],
-                'namespace' => config('macroplus.macros_namespace','App\\Macros\\'),
+                'path' => [config('macro-plus.app.path', app_path('Macros'))],
+                'namespace' => config('macroplus.app.namespace','App\\Macros\\'),
                 'exclude' => config('macroplus.exclude',[])
             ],'App')
             ->all();

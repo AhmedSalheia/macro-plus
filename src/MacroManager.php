@@ -28,10 +28,10 @@ class MacroManager
 
     private static function register_class(string $macro_class): void
     {
-        /** @var $macro_class Macro */
+        /** @var $macro_class string|Macro */
 
+        Event::dispatch(new MacroRegistering($macro_class, $macro_class::$macroable, $macro_class::$name));
         if (!$macro_class::$registered) {
-            Event::dispatch(new MacroRegistering($macro_class, $macro_class::$macroable, $macro_class::$name));
 
             $macro_class::booting();
             $macro_class::register();

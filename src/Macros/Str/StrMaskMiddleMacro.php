@@ -37,12 +37,6 @@ class StrMaskMiddleMacro extends Macro
         };
     }
 
-    public static function booting() : void
-    {
-
-    }
-    public static function booted() : void
-    {
-
-    }
+    public static function booting() : void {}
+    public static function booted() : void {}
 }
