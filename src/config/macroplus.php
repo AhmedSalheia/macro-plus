@@ -12,7 +12,5 @@ return [
         \MacroPlus\Macros\Route\RouteEnvMacro::class
     ],
 
-    "exclude" => [
-        
-    ]
+    "exclude" => []
 ];
