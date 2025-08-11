@@ -159,6 +159,7 @@ php artisan test
 - [ ] Web Interface to discover, list, global register/unregister, cache and clear macros.
 - [ ] Extend The Package with a `Macro Store` that devs can upload their Macros to and others can download, comment, rate and write feedback.
 - [ ] Macro Versioning.
+- [ ] Make Macro Registration Cache and Make the App check the cache logic (for example RouteEnvMacro should be registered and be respected by route:cache).
 
 ---
 ## Contributing:
